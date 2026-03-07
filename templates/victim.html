@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card victim-card">
+  <p class="eyebrow">Endpoint: {{ endpoint_label }}</p>
+  <p>{{ protection }}</p>
+  <p>This page simulates a sensitive action. Clicking the button sends a POST request and increments a server-side counter.</p>
+  <button id="actionBtn" class="victim-action" type="button">{{ button_text }}</button>
+  <p id="statusText" class="status-text">No action sent yet in this browser tab.</p>
+</section>
+
+<script>
+const mode = {{ mode|tojson }};
+const statusText = document.getElementById('statusText');
+
+document.getElementById('actionBtn').addEventListener('click', async () => {
+  const res = await fetch(`/api/action/${mode}`, { method: 'POST' });
+  const data = await res.json();
+  statusText.textContent = `Server recorded ${data.count} ${mode} action(s).`;
+  console.log('Victim action executed:', data);
+});
+</script>
+{% endblock %}

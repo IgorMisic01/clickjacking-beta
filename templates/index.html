@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+  <h2>Beta Working Example</h2>
+  <p>This repo demonstrates a simple clickjacking attack and the header-based mitigation.</p>
+  <ol>
+    <li>Open <strong>Attacker</strong> to see a vulnerable victim page framed and hidden under bait UI.</li>
+    <li>Open <strong>Protected Attack</strong> to see the same attempt fail because the victim page sends frame-blocking headers.</li>
+  </ol>
+  <div class="button-row">
+    <a class="button" href="{{ url_for('attacker') }}">Open Vulnerable Attack Demo</a>
+    <a class="button alt" href="{{ url_for('attacker_protected') }}">Open Protected Demo</a>
+  </div>
+</section>
+
+<section class="card compact">
+  <h3>Live Server-Side Counters</h3>
+  <p><strong>Vulnerable victim clicks:</strong> <span id="vulnCount">0</span></p>
+  <p><strong>Protected victim clicks:</strong> <span id="protCount">0</span></p>
+  <div class="button-row">
+    <button id="resetBtn" class="button danger" type="button">Reset Counters</button>
+  </div>
+</section>
+
+<script>
+async function refreshStatus() {
+  const res = await fetch('/api/status');
+  const data = await res.json();
+  document.getElementById('vulnCount').textContent = data.vulnerable_clicks;
+  document.getElementById('protCount').textContent = data.protected_clicks;
+}
+
+document.getElementById('resetBtn').addEventListener('click', async () => {
+  await fetch('/api/reset', { method: 'POST' });
+  refreshStatus();
+});
+
+refreshStatus();
+setInterval(refreshStatus, 1000);
+</script>
+{% endblock %}

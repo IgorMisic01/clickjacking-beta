@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+  <p>{{ expected_result }}</p>
+  <p>The fake green button is visible to the user. A nearly invisible iframe is placed over it so the click lands on the victim page underneath.</p>
+  <p><strong>Live result for {{ attack_result_label }}:</strong> <span id="attackStatus">Waiting for click…</span></p>
+</section>
+
+<section class="attack-stage">
+  <div class="bait-box">
+    <h2>Claim your bonus content</h2>
+    <p>Press the green button below to continue.</p>
+    <button class="bait-button" type="button">Continue</button>
+  </div>
+
+  <iframe
+    class="attack-frame"
+    src="{{ iframe_target }}"
+    title="Hidden victim iframe"
+    sandbox="allow-scripts allow-same-origin allow-forms">
+  </iframe>
+</section>
+
+<section class="card compact">
+  <p>Tip: after you click once here, go back to Home and watch the server-side counters. The vulnerable counter should increase; the protected one should stay at 0.</p>
+</section>
+
+<script>
+const statusKey = {{ status_key|tojson }};
+const statusEl = document.getElementById('attackStatus');
+let previous = -1;
+
+async function refreshStatus() {
+  const res = await fetch('/api/status');
+  const data = await res.json();
+  const value = data[statusKey];
+  if (previous === -1) previous = value;
+  statusEl.textContent = `Counter value: ${value}`;
+  if (value > previous) {
+    statusEl.textContent = `Success: counter increased to ${value}`;
+  }
+  previous = value;
+}
+
+refreshStatus();
+setInterval(refreshStatus, 800);
+</script>
+{% endblock %}

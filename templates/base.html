@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <h1>{{ title }}</h1>
+    <nav>
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('victim') }}">Victim</a>
+      <a href="{{ url_for('attacker') }}">Attacker</a>
+      <a href="{{ url_for('victim_protected') }}">Protected Victim</a>
+      <a href="{{ url_for('attacker_protected') }}">Protected Attack</a>
+    </nav>
+  </header>
+  <main class="page-wrap">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
