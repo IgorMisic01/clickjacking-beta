@@ -1,7 +1,9 @@
 from flask import Flask, render_template, jsonify, request, make_response
 from threading import Lock
+from pathlib import Path
 
-app = Flask(__name__)
+BASE_DIR = Path(__file__).resolve().parent
+app = Flask(__name__, template_folder=str(BASE_DIR / "templates"), static_folder=str(BASE_DIR / "static"))
 
 state = {
     "vulnerable_clicks": 0,
