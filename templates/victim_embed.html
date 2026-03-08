@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Embedded Victim</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="embed-body">
+  <button id="actionBtn" class="embed-action" type="button">
+    {{ button_text }}
+  </button>
+
+  <script>
+    const mode = {{ mode|tojson }};
+
+    document.getElementById('actionBtn').addEventListener('click', async () => {
+      const res = await fetch(`/api/action/${mode}`, { method: 'POST' });
+      const data = await res.json();
+      console.log('Embedded victim action executed:', data);
+    });
+  </script>
+</body>
+</html>

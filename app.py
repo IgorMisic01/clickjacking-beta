@@ -56,7 +56,7 @@ def attacker():
     return render_template(
         "attacker.html",
         title="Attacker Page Against Vulnerable Target",
-        iframe_target="/victim",
+        iframe_target="/victim-embed",
         status_key="vulnerable_clicks",
         attack_result_label="vulnerable target",
         expected_result="Expected result: the hidden victim button can be clicked through the bait UI.",
@@ -68,7 +68,7 @@ def attacker_protected():
     return render_template(
         "attacker.html",
         title="Attacker Page Against Protected Target",
-        iframe_target="/victim-protected",
+        iframe_target="/victim-protected-embed",
         status_key="protected_clicks",
         attack_result_label="protected target",
         expected_result="Expected result: the iframe is blocked by response headers, so the clickjacking attempt fails.",
@@ -100,6 +100,24 @@ def reset():
         state["protected_clicks"] = 0
     return jsonify({"ok": True, **state})
 
+@app.get("/victim-embed")
+def victim_embed():
+    return render_template(
+        "victim_embed.html",
+        mode="vulnerable",
+        button_text="Approve Sensitive Action",
+    )
+
+@app.get("/victim-protected-embed")
+def victim_protected_embed():
+    response = make_response(
+        render_template(
+            "victim_embed.html",
+            mode="protected",
+            button_text="Approve Sensitive Action",
+        )
+    )
+    return add_protection_headers(response)
 
 if __name__ == "__main__":
     app.run(debug=True)

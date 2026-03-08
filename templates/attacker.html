@@ -10,15 +10,18 @@
   <div class="bait-box">
     <h2>Claim your bonus content</h2>
     <p>Press the green button below to continue.</p>
-    <button class="bait-button" type="button">Continue</button>
-  </div>
 
-  <iframe
-    class="attack-frame"
-    src="{{ iframe_target }}"
-    title="Hidden victim iframe"
-    sandbox="allow-scripts allow-same-origin allow-forms">
-  </iframe>
+    <div class="button-stack">
+      <button class="bait-button" type="button">Continue</button>
+
+      <iframe
+        class="attack-frame"
+        src="{{ iframe_target }}"
+        title="Hidden victim iframe"
+        sandbox="allow-scripts allow-same-origin allow-forms">
+      </iframe>
+    </div>
+  </div>
 </section>
 
 <section class="card compact">
